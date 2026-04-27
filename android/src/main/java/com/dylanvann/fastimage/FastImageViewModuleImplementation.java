@@ -48,7 +48,7 @@ class FastImageViewModuleImplementation {
                             //    - data:image/png;base64
                             .load(
                                     imageSource.isBase64Resource() ? imageSource.getSource() :
-                                    imageSource.isResource() ? imageSource.getUri() : imageSource.getGlideUrl()
+                                    (imageSource.isResource() || imageSource.isContentUri()) ? imageSource.getUri() : imageSource.getGlideUrl()
                             )
                             .apply(FastImageViewConverter.getOptions(activity, imageSource, source, null))
                             .preload();

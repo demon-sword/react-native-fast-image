@@ -164,9 +164,13 @@ public class FastImageSource {
     }
 
     public Object getSourceForLoad() {
-        if (isContentUri() || isBase64Resource()) {
+        if (isBase64Resource()) {
             return getSource();
         }
+
+ if (isContentUri()) {
+ return getUri();
+ }
 
         if (isResource() || isLocalFile()) {
             return getUri();
